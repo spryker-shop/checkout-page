@@ -12,6 +12,7 @@ use Spryker\Yves\Checkout\CheckoutDependencyProvider as SprykerCheckoutDependenc
 use Spryker\Yves\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Yves\Kernel\Container;
 use Spryker\Yves\Kernel\Plugin\Pimple;
+use Spryker\Yves\Money\Plugin\MoneyPlugin;
 use Spryker\Yves\StepEngine\Dependency\Form\StepEngineFormDataProviderInterface;
 use Spryker\Yves\StepEngine\Dependency\Plugin\Form\SubFormPluginCollection;
 use Spryker\Yves\StepEngine\Dependency\Plugin\Handler\StepHandlerPluginCollection;
@@ -36,7 +37,6 @@ use SprykerShop\Yves\CheckoutPage\Plugin\ShipmentFormDataProviderPlugin;
 use SprykerShop\Yves\CheckoutPage\Plugin\ShipmentHandlerPlugin;
 use SprykerShop\Yves\CustomerPage\Plugin\CheckoutPage\CheckoutAddressFormDataProviderPlugin;
 use SprykerShop\Yves\CustomerPage\Plugin\CustomerStepHandler;
-use SprykerShop\Yves\MoneyWidget\Plugin\MoneyPlugin;
 
 /**
  * @method \SprykerShop\Yves\CheckoutPage\CheckoutPageConfig getConfig()
@@ -44,236 +44,110 @@ use SprykerShop\Yves\MoneyWidget\Plugin\MoneyPlugin;
  */
 class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
 {
-    /**
-     * @var string
-     */
-    public const CLIENT_QUOTE = 'CLIENT_QUOTE';
+    public const string CLIENT_QUOTE = 'CLIENT_QUOTE';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_CALCULATION = 'CLIENT_CALCULATION';
+    public const string CLIENT_CALCULATION = 'CLIENT_CALCULATION';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_CHECKOUT = 'CLIENT_CHECKOUT';
+    public const string CLIENT_CHECKOUT = 'CLIENT_CHECKOUT';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_CUSTOMER = 'CLIENT_CUSTOMER';
+    public const string CLIENT_CUSTOMER = 'CLIENT_CUSTOMER';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_CART = 'CLIENT_CART';
+    public const string CLIENT_CART = 'CLIENT_CART';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_SHIPMENT = 'CLIENT_SHIPMENT';
+    public const string CLIENT_SHIPMENT = 'CLIENT_SHIPMENT';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_PAYMENT = 'CLIENT_PAYMENT';
+    public const string CLIENT_PAYMENT = 'CLIENT_PAYMENT';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_PRICE = 'CLIENT_PRICE';
+    public const string CLIENT_PRICE = 'CLIENT_PRICE';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_PRODUCT_BUNDLE = 'CLIENT_PRODUCT_BUNDLE';
+    public const string CLIENT_PRODUCT_BUNDLE = 'CLIENT_PRODUCT_BUNDLE';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_GLOSSARY_STORAGE = 'CLIENT_GLOSSARY_STORAGE';
+    public const string CLIENT_GLOSSARY_STORAGE = 'CLIENT_GLOSSARY_STORAGE';
 
-    /**
-     * @var string
-     */
-    public const CLIENT_LOCALE = 'CLIENT_LOCALE';
+    public const string CLIENT_LOCALE = 'CLIENT_LOCALE';
 
-    /**
-     * @var string
-     */
-    public const SERVICE_UTIL_VALIDATE = 'SERVICE_UTIL_VALIDATE';
+    public const string SERVICE_UTIL_VALIDATE = 'SERVICE_UTIL_VALIDATE';
 
-    /**
-     * @var string
-     */
-    public const SERVICE_SHIPMENT = 'SERVICE_SHIPMENT';
+    public const string SERVICE_SHIPMENT = 'SERVICE_SHIPMENT';
 
-    /**
-     * @var string
-     */
-    public const SERVICE_CUSTOMER = 'SERVICE_CUSTOMER';
+    public const string SERVICE_CUSTOMER = 'SERVICE_CUSTOMER';
 
     /**
      * @uses \Spryker\Yves\Messenger\Plugin\Application\FlashMessengerApplicationPlugin::SERVICE_FLASH_MESSENGER
      *
      * @var string
      */
-    public const SERVICE_FLASH_MESSENGER = 'flash_messenger';
+    public const string SERVICE_FLASH_MESSENGER = 'flash_messenger';
 
     /**
      * @uses \Spryker\Yves\Router\Plugin\Application\RouterApplicationPlugin::SERVICE_ROUTER
      *
      * @var string
      */
-    public const SERVICE_ROUTER = 'routers';
+    public const string SERVICE_ROUTER = 'routers';
 
     /**
      * @deprecated Will be removed without replacement.
      *
      * @var string
      */
-    public const PLUGIN_APPLICATION = 'PLUGIN_APPLICATION';
+    public const string PLUGIN_APPLICATION = 'PLUGIN_APPLICATION';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_CUSTOMER_STEP_HANDLER = 'PLUGIN_CUSTOMER_STEP_HANDLER';
+    public const string PLUGIN_CUSTOMER_STEP_HANDLER = 'PLUGIN_CUSTOMER_STEP_HANDLER';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_SHIPMENT_STEP_HANDLER = 'PLUGIN_SHIPMENT_STEP_HANDLER';
+    public const string PLUGIN_SHIPMENT_STEP_HANDLER = 'PLUGIN_SHIPMENT_STEP_HANDLER';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_SHIPMENT_HANDLER = 'PLUGIN_SHIPMENT_HANDLER';
+    public const string PLUGIN_SHIPMENT_HANDLER = 'PLUGIN_SHIPMENT_HANDLER';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_SHIPMENT_FORM_DATA_PROVIDER = 'PLUGIN_SHIPMENT_FORM_DATA_PROVIDER';
+    public const string PLUGIN_SHIPMENT_FORM_DATA_PROVIDER = 'PLUGIN_SHIPMENT_FORM_DATA_PROVIDER';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_CHECKOUT_ADDRESS_FORM_DATA_PROVIDER = 'PLUGIN_CHECKOUT_ADDRESS_FORM_DATA_PROVIDER';
+    public const string PLUGIN_CHECKOUT_ADDRESS_FORM_DATA_PROVIDER = 'PLUGIN_CHECKOUT_ADDRESS_FORM_DATA_PROVIDER';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_CHECKOUT_BREADCRUMB = 'PLUGIN_CHECKOUT_BREADCRUMB';
+    public const string PLUGIN_CHECKOUT_BREADCRUMB = 'PLUGIN_CHECKOUT_BREADCRUMB';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_MONEY = 'PLUGIN_MONEY';
+    public const string PLUGIN_MONEY = 'PLUGIN_MONEY';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_CUSTOMER_PAGE_WIDGETS = 'PLUGIN_CUSTOMER_PAGE_WIDGETS';
+    public const string PLUGIN_CUSTOMER_PAGE_WIDGETS = 'PLUGIN_CUSTOMER_PAGE_WIDGETS';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_ADDRESS_PAGE_WIDGETS = 'PLUGIN_ADDRESS_PAGE_WIDGETS';
+    public const string PLUGIN_ADDRESS_PAGE_WIDGETS = 'PLUGIN_ADDRESS_PAGE_WIDGETS';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_SHIPMENT_PAGE_WIDGETS = 'PLUGIN_SHIPMENT_PAGE_WIDGETS';
+    public const string PLUGIN_SHIPMENT_PAGE_WIDGETS = 'PLUGIN_SHIPMENT_PAGE_WIDGETS';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_PAYMENT_PAGE_WIDGETS = 'PLUGIN_PAYMENT_PAGE_WIDGETS';
+    public const string PLUGIN_PAYMENT_PAGE_WIDGETS = 'PLUGIN_PAYMENT_PAGE_WIDGETS';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_SUMMARY_PAGE_WIDGETS = 'PLUGIN_SUMMARY_PAGE_WIDGETS';
+    public const string PLUGIN_SUMMARY_PAGE_WIDGETS = 'PLUGIN_SUMMARY_PAGE_WIDGETS';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_SUCCESS_PAGE_WIDGETS = 'PLUGIN_SUCCESS_PAGE_WIDGETS';
+    public const string PLUGIN_SUCCESS_PAGE_WIDGETS = 'PLUGIN_SUCCESS_PAGE_WIDGETS';
 
-    /**
-     * @var string
-     */
-    public const PAYMENT_METHOD_HANDLER = SprykerCheckoutDependencyProvider::PAYMENT_METHOD_HANDLER; // constant value must be BC because of dependency injector
+    public const string PAYMENT_METHOD_HANDLER = SprykerCheckoutDependencyProvider::PAYMENT_METHOD_HANDLER; // constant value must be BC because of dependency injector
 
-    /**
-     * @var string
-     */
-    public const PAYMENT_SUB_FORMS = SprykerCheckoutDependencyProvider::PAYMENT_SUB_FORMS; // constant value must be BC because of dependency injector
+    public const string PAYMENT_SUB_FORMS = SprykerCheckoutDependencyProvider::PAYMENT_SUB_FORMS; // constant value must be BC because of dependency injector
 
-    /**
-     * @var string
-     */
-    public const CUSTOMER_STEP_SUB_FORMS = 'CUSTOMER_STEP_SUB_FORMS';
+    public const string CUSTOMER_STEP_SUB_FORMS = 'CUSTOMER_STEP_SUB_FORMS';
 
-    /**
-     * @var string
-     */
-    public const ADDRESS_STEP_SUB_FORMS = 'ADDRESS_STEP_SUB_FORMS';
+    public const string ADDRESS_STEP_SUB_FORMS = 'ADDRESS_STEP_SUB_FORMS';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_SUB_FORM_FILTERS = 'PLUGIN_SUB_FORM_FILTERS';
+    public const string PLUGIN_SUB_FORM_FILTERS = 'PLUGIN_SUB_FORM_FILTERS';
 
-    /**
-     * @var string
-     */
-    public const PLUGIN_ADDRESS_STEP_EXECUTOR_ADDRESS_TRANSFER_EXPANDERS = 'PLUGIN_ADDRESS_STEP_EXECUTOR_ADDRESS_TRANSFER_EXPANDERS';
+    public const string PLUGIN_ADDRESS_STEP_EXECUTOR_ADDRESS_TRANSFER_EXPANDERS = 'PLUGIN_ADDRESS_STEP_EXECUTOR_ADDRESS_TRANSFER_EXPANDERS';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_ADDRESS_STEP_ENTER_PRE_CHECK = 'PLUGINS_CHECKOUT_ADDRESS_STEP_ENTER_PRE_CHECK';
+    public const string PLUGINS_CHECKOUT_ADDRESS_STEP_ENTER_PRE_CHECK = 'PLUGINS_CHECKOUT_ADDRESS_STEP_ENTER_PRE_CHECK';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_SHIPMENT_STEP_ENTER_PRE_CHECK = 'PLUGINS_CHECKOUT_SHIPMENT_STEP_ENTER_PRE_CHECK';
+    public const string PLUGINS_CHECKOUT_SHIPMENT_STEP_ENTER_PRE_CHECK = 'PLUGINS_CHECKOUT_SHIPMENT_STEP_ENTER_PRE_CHECK';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_PAYMENT_STEP_ENTER_PRE_CHECK = 'PLUGINS_CHECKOUT_PAYMENT_STEP_ENTER_PRE_CHECK';
+    public const string PLUGINS_CHECKOUT_PAYMENT_STEP_ENTER_PRE_CHECK = 'PLUGINS_CHECKOUT_PAYMENT_STEP_ENTER_PRE_CHECK';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_SUMMARY_STEP_PRE_CONDITION = 'PLUGINS_CHECKOUT_SUMMARY_STEP_PRE_CONDITION';
+    public const string PLUGINS_CHECKOUT_SUMMARY_STEP_PRE_CONDITION = 'PLUGINS_CHECKOUT_SUMMARY_STEP_PRE_CONDITION';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_SUMMARY_STEP_POST_CONDITION = 'PLUGINS_CHECKOUT_SUMMARY_STEP_POST_CONDITION';
+    public const string PLUGINS_CHECKOUT_SUMMARY_STEP_POST_CONDITION = 'PLUGINS_CHECKOUT_SUMMARY_STEP_POST_CONDITION';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_STEP_RESOLVER_STRATEGY = 'PLUGINS_CHECKOUT_STEP_RESOLVER_STRATEGY';
+    public const string PLUGINS_CHECKOUT_STEP_RESOLVER_STRATEGY = 'PLUGINS_CHECKOUT_STEP_RESOLVER_STRATEGY';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_PAGE_STEP_ENGINE_PRE_RENDER = 'PLUGINS_CHECKOUT_PAGE_STEP_ENGINE_PRE_RENDER';
+    public const string PLUGINS_CHECKOUT_PAGE_STEP_ENGINE_PRE_RENDER = 'PLUGINS_CHECKOUT_PAGE_STEP_ENGINE_PRE_RENDER';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_PAYMENT_COLLECTION_EXTENDER = 'PLUGINS_PAYMENT_COLLECTION_EXTENDER';
+    public const string PLUGINS_PAYMENT_COLLECTION_EXTENDER = 'PLUGINS_PAYMENT_COLLECTION_EXTENDER';
 
-    /**
-     * @var string
-     */
-    public const PLUGINS_CHECKOUT_ADDRESS_STEP_POST_EXECUTE = 'PLUGINS_CHECKOUT_ADDRESS_STEP_POST_EXECUTE';
+    public const string PLUGINS_CHECKOUT_ADDRESS_STEP_POST_EXECUTE = 'PLUGINS_CHECKOUT_ADDRESS_STEP_POST_EXECUTE';
 
     public function provideDependencies(Container $container): Container
     {
