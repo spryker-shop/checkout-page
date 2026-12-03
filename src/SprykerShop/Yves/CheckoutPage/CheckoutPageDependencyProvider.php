@@ -439,6 +439,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getSummaryPageWidgetPlugins(): array
@@ -456,6 +458,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getCustomerPageWidgetPlugins(): array
@@ -473,6 +477,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getAddressPageWidgetPlugins(): array
@@ -490,6 +496,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getShipmentPageWidgetPlugins(): array
@@ -507,6 +515,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getPaymentPageWidgetPlugins(): array
@@ -524,6 +534,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<string>
      */
     protected function getSuccessPageWidgetPlugins(): array
@@ -563,6 +575,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Yves\Checkout\Dependency\Plugin\Form\SubFormFilterPluginInterface>
      */
     protected function getSubFormFilterPlugins(): array
@@ -580,6 +594,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\CheckoutAddressStepEnterPreCheckPluginInterface>
      */
     protected function getCheckoutAddressStepEnterPreCheckPlugins(): array
@@ -597,6 +613,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\CheckoutShipmentStepEnterPreCheckPluginInterface>
      */
     protected function getCheckoutShipmentStepEnterPreCheckPlugins(): array
@@ -614,6 +632,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\CheckoutPaymentStepEnterPreCheckPluginInterface>
      */
     protected function getCheckoutPaymentStepEnterPreCheckPlugins(): array
@@ -631,6 +651,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\CheckoutStepPreConditionPluginInterface>
      */
     protected function getCheckoutSummaryStepPreConditionPlugins(): array
@@ -648,6 +670,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\CheckoutStepPostConditionPluginInterface>
      */
     protected function getCheckoutSummaryStepPostConditionPlugins(): array
@@ -685,6 +709,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\AddressTransferExpanderPluginInterface>
      */
     protected function getAddressStepExecutorAddressExpanderPlugins(): array
@@ -701,6 +727,9 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
+    /**
+     * @api
+     */
     protected function getCheckoutAddressFormDataProviderPlugin(): StepEngineFormDataProviderInterface
     {
         trigger_error('CheckoutAddressFormDataProviderPlugin will not be provided after next major. ' .
@@ -731,6 +760,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\CheckoutStepResolverStrategyPluginInterface>
      */
     protected function getCheckoutStepResolverStrategyPlugins(): array
@@ -748,6 +779,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\StepEngine\CheckoutPageStepEnginePreRenderPluginInterface>
      */
     protected function getCheckoutPageStepEnginePreRenderPlugins(): array
@@ -765,6 +798,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\PaymentCollectionExtenderPluginInterface>
      */
     protected function getPaymentCollectionExtenderPlugins(): array
@@ -782,6 +817,8 @@ class CheckoutPageDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\SprykerShop\Yves\CheckoutPageExtension\Dependency\Plugin\CheckoutAddressStepPostExecutePluginInterface>
      */
     protected function getCheckoutAddressStepPostExecutePlugins(): array
