@@ -8,6 +8,7 @@
     node: required,
     options: data.node.productOptions | default([]),
     bundleItems: data.node.bundleItems | default([]),
+    customerItemNumber: null,
 } %}
 
 {% block body %}
@@ -18,6 +19,7 @@
         ] ignore missing with {
             data: {
                 node: data.node,
+                customerItemNumber: data.customerItemNumber,
             },
         } only %}
     {% endblock %}

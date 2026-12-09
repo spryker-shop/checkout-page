@@ -29,6 +29,12 @@
     } only %}
         {% block fields %}
             {% set shipmentGroupCollectionForm = data.form.shipmentGroups | default %}
+            {% set shipmentCartItems = [] %}
+            {% for shipmentGroupForm in shipmentGroupCollectionForm %}
+                {% set shipmentCartItems = shipmentCartItems | merge(shipmentGroupForm.vars.data.cartItems) %}
+            {% endfor %}
+            {% set customerItemNumberWidget = findWidget('CustomerItemNumberBatchWidget', [shipmentCartItems]) %}
+            {% set customerItemNumbers = customerItemNumberWidget ? customerItemNumberWidget.customerItemNumbers : [] %}
             {% for shipmentGroupForm in shipmentGroupCollectionForm %}
                 {% if shipmentGroupForm.hash is defined %}
                     {% do shipmentGroupForm.hash.setRendered %}
@@ -49,6 +55,7 @@
                                     data: {
                                         node: cartItem,
                                         bundleItems: item.bundleItems | default([]),
+                                        customerItemNumber: customerItemNumbers[cartItem.id] | default(null),
                                     },
                                 } only %}
 

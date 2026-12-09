@@ -44,6 +44,7 @@
         "spryker/testify": "*"
     },
     "suggest": {
+        "spryker-feature/product-experience-management": "If you want to show the customer item number (CustomerItemNumberBatchWidget and the customer-item-number molecule) in the shipment and summary steps.",
         "spryker-shop/cart-code-widget": "If you want to use components from module CartCodeWidget or CheckoutVoucherFormWidget or CheckoutVoucherFormWidgetPlugin",
         "spryker-shop/cart-note-widget": "If you want to use components from module CartNoteWidget or CartNoteQuoteItemNoteWidgetPlugin.",
         "spryker-shop/checkout-widget": "Add the module if you want to use checkout widget",

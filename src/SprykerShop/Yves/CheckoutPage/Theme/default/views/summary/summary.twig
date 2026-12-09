@@ -54,6 +54,12 @@
 {% block content %}
     {% set isGiftCardExists = null %}
     {% set isExpressCheckoutPayment = data.isExpressCheckoutPayment %}
+    {% set summaryCartItems = [] %}
+    {% for shipmentGroup in data.shipmentGroups %}
+        {% set summaryCartItems = summaryCartItems | merge(shipmentGroup.cartItems) %}
+    {% endfor %}
+    {% set customerItemNumberWidget = findWidget('CustomerItemNumberBatchWidget', [summaryCartItems]) %}
+    {% set customerItemNumbers = customerItemNumberWidget ? customerItemNumberWidget.customerItemNumbers : [] %}
 
     {% widget 'RecurringOrderSelectorWidget' args [data.cart] only %}{% endwidget %}
     <div class="grid grid--stretch grid--justify">
@@ -82,6 +88,7 @@
                                 data: {
                                     node: cartItem,
                                     bundleItems: item.bundleItems | default([]),
+                                    customerItemNumber: customerItemNumbers[cartItem.id] | default(null),
                                 },
                             } only %}
                                 {% block body %}
